@@ -38,8 +38,8 @@ Although Yocto offers greater flexibility and a larger ecosystem (<a data-start=
 | Flask                   | Local configuration and REST API      |
 | paho-mqtt               | Publish sensor data to cloud broker   |
 | Adafruit BME280         | Python library for BME280 sensor      |
-| systemd (opt.)          | Manage startup and service supervision|
-| Prometheus client (opt.)| Export metrics for monitoring         |
+| systemd (future opt.)          | Manage startup and service supervision|
+| Prometheus client (future opt.)| Export metrics for monitoring         |
 
 
 ## Reuse of Previous Course Content
@@ -64,8 +64,8 @@ Everything is maintained in a single repository:
 | app/               | Python application and sensor drivers      |
 | base_external/     | Buildroot external tree for custom package |
 | buildroot/         | Buildroot source/config                    |
-| configs/           | Board defconfig and custom configs         |
-| overlays/          | Rootfs overlays, service files, scripts    |
+| base_external/configs/           | Board defconfig and custom configs         |
+| base_external/overlays/          | Rootfs overlays, service files, scripts    |
 | docs/, images/     | Documentation and block/system diagrams    |
 
 build.sh, clean.sh, save_config.sh, runqemu.sh	Build, clean, save config, run in QEMU scripts
