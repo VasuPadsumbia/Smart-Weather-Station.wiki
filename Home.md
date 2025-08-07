@@ -54,9 +54,25 @@ Although Yocto offers greater flexibility and a larger ecosystem (<a data-start=
 #### Overlay and Packaging Techniques:
 > Techniques for rootfs overlays, custom package integration via base_external, and external tree management are reused from prior labs, making the build process modular and reproducible.
 
+***
+
+## What’s New — Beyond the Earlier Assignments
+| Area   | Brand-new in Final Project|       How It Differs From Earlier Work   |
+|---------|--------------------------|----------------------------|
+|Physical Hardware	|• Real Raspberry Pi Zero 2 W target<br>• BME280 I²C sensor board wired to 40-pin header | Previous assignments ran only in QEMU; no external sensors were integrated.|
+|End-to-End Data Path | • Live sensor acquisition → MQTT publish → broker → browser dashboard | Earlier tasks stopped at printing to the console; no networked telemetry pipeline was implemented other than a websocket.|
+|Mosquitto Broker |• Native broker built into image (1883 + WebSockets 9001)<br>• Password & ACL support| Past labs used raw TCP “hello” servers or simple HTTP; MQTT was not part of the stack.|
+|Web Dashboard (Chart.js) |• Single-page UI served by BusyBox httpd<br>• Tiles + live line chart for T/H/P<br>• Reconnect logic, pause, min/max tracking| No graphical front-end existed before; only command-line subscribers were demonstrated.|
+|libwebsockets Integration | • Broker rebuilt with WebSocket support so the browser can subscribe directly| WebSockets were only used for the general data transfer.|		
+|Improved Sensor Driver | • Full Bosch compensation algorithms in bme280.c (°C, %RH, hPa)<br>• Humidity oversampling correctly latched | Labs used stub arithmetic logics or data handling, no sensor interface.|		
+|Custom Init Scripts | • S80httpd, S99mosquitto, S99weather_cpp_server with default-start logic, PID handling, logging | Earlier rootfs overlays only contained a skeleton for custom driver load and unload.|	
+|Package & Build Updates | • External package smart_weather_station links against libmosquitto via Buildroot variables<br>• Clean separation of MQTT-only vs HTTPS compile flags| Lab packages relied on ad-hoc Makefiles with hard-coded cross prefixes.|	
+
+***
+
 ## Code Organization
 Everything is maintained in a single repository:
-[final-project-VasuPadsumbia](https://github.com/cu-ecen-aeld/final-project-VasuPadsumbia)
+[final-project-VasuPadsumbia](https://github.com/VasuPadsumbia/Smart-Weather-Station)
 
 | Folder / Script    | Purpose                                    |
 |--------------------|--------------------------------------------|
